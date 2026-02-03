@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spanish Practice - Body & Clothing</title>
+  <style>
+    :root{
+      --bg:#fafafa;
+      --card:#ffffff;
+      --border:#e0e0e0;
+      --text:#212121;
+      --muted:#757575;
+      --primary:#5b86e5;
+      --primary-dark:#4a6fd4;
+      --success:#4caf50;
+      --error:#f44336;
+      --accent:#36d1dc;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      padding:0 20px 80px 20px;
+    }
+    .container{max-width:900px;margin:0 auto}
+
+    header{
+      background:white;
+      padding:24px 24px 16px;
+      border-radius:0;
+      margin-bottom:24px;
+      border-bottom:3px solid var(--primary);
+    }
+    h1{
+      font-size:28px;
+      font-weight:600;
+      margin-bottom:4px;
+      color:var(--text);
+    }
+    .subtitle{
+      font-size:14px;
+      color:var(--muted);
+      margin-bottom:0;
+    }
+
+    .stats-ribbon{
+      position:fixed;
+      bottom:0;
+      left:0;
+      right:0;
+      background:linear-gradient(to right, #ffffff 0%, #f8f9ff 50%, #ffffff 100%);
+      border-top:2px solid var(--primary);
+      padding:12px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:32px;
+      z-index:1000;
+      box-shadow:0 -2px 10px rgba(91,134,229,0.1);
+    }
+    .stat-item{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .stat-number{
+      font-size:18px;
+      font-weight:700;
+      color:var(--primary);
+    }
+    .stat-label{
+      font-size:12px;
+      color:var(--muted);
+      font-weight:500;
+    }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      margin-bottom:20px;
+      border-bottom:1px solid var(--border);
+      padding-bottom:0;
+      flex-wrap:wrap;
+    }
+    .tab{
+      padding:10px 16px;
+      cursor:pointer;
+      font-weight:500;
+      font-size:14px;
+      color:var(--muted);
+      border-bottom:2px solid transparent;
+      transition:all .2s;
+    }
+    .tab:hover{color:var(--text)}
+    .tab.active{
+      color:var(--primary);
+      border-bottom-color:var(--primary);
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:24px;
+      border-radius:8px;
+      margin-bottom:20px;
+    }
+
+    .btn{
+      border:1px solid var(--border);
+      background:white;
+      color:var(--text);
+      padding:10px 18px;
+      border-radius:6px;
+      cursor:pointer;
+      font-weight:500;
+      font-size:14px;
+      transition:all .2s;
+    }
+    .btn:hover{
+      background:var(--bg);
+      border-color:var(--primary);
+    }
+    .btn:active{transform:translateY(0)}
+    .btn.primary{
+      background:var(--primary);
+      border-color:var(--primary);
+      color:white;
+    }
+    .btn.primary:hover{
+      background:var(--primary-dark);
+      border-color:var(--primary-dark);
+    }
+    .btn:disabled{
+      opacity:0.5;
+      cursor:not-allowed;
+    }
+    .btn.primary:disabled{
+      background:var(--primary);
+      border-color:var(--primary);
+      color:white;
+    }
+    .btn.small{padding:6px 12px;font-size:13px}
+
+    select{
+      width:100%;
+      padding:10px;
+      border:1px solid var(--border);
+      border-radius:6px;
+      background:white;
+      font-size:14px;
+      cursor:pointer;
+      margin-bottom:16px;
+    }
+
+    .flashcard-wrapper{
+      perspective:1000px;
+      min-height:280px;
+      margin:24px auto;
+      max-width:540px;
+    }
+    .flashcard{
+      position:relative;
+      width:100%;
+      height:280px;
+      transition:transform .6s;
+      transform-style:preserve-3d;
+      cursor:pointer;
+    }
+    .flashcard.flipped{transform:rotateY(180deg)}
+    .flashcard-face{
+      position:absolute;
+      width:100%;
+      height:100%;
+      backface-visibility:hidden;
+      border-radius:8px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+      border:1px solid var(--border);
+      background:white;
+    }
+    .flashcard-front{background:#fafafa}
+    .flashcard-back{transform:rotateY(180deg)}
+    .flashcard-text{
+      font-size:34px;
+      font-weight:600;
+      text-align:center;
+      color:var(--text);
+    }
+    .flashcard-sub{
+      margin-top:12px;
+      font-size:14px;
+      color:var(--muted);
+      text-align:center;
+    }
+    .tag{
+      display:inline-block;
+      font-size:11px;
+      padding:4px 10px;
+      border:1px solid var(--primary);
+      border-radius:999px;
+      color:var(--primary);
+      background:rgba(91,134,229,0.1);
+      margin-top:14px;
+      font-weight:500;
+    }
+    .flashcard-hint{
+      position:absolute;
+      bottom:16px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .card-counter{
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:16px;
+    }
+    .controls{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin-top:20px;
+      flex-wrap:wrap;
+    }
+
+    .hint{
+      font-size:14px;
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+    .dropzone{
+      min-height:60px;
+      padding:12px;
+      border:2px dashed var(--border);
+      border-radius:6px;
+      background:white;
+    }
+    .chips{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      padding:8px 16px;
+      border-radius:20px;
+      border:1px solid var(--border);
+      background:white;
+      cursor:pointer;
+      font-weight:500;
+      transition:all .2s;
+    }
+    .chip:hover{
+      background:var(--primary);
+      color:white;
+      border-color:var(--primary);
+    }
+    .chip.disabled{
+      opacity:0.3;
+      cursor:not-allowed;
+    }
+    .chip.disabled:hover{
+      background:white;
+      color:var(--text);
+      border-color:var(--border);
+    }
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .feedback{
+      padding:12px;
+      border-radius:6px;
+      font-weight:600;
+    }
+    .feedback.ok{
+      background:#e8f5e9;
+      color:#2e7d32;
+      border:1px solid #4caf50;
+    }
+    .feedback.bad{
+      background:#ffebee;
+      color:#c62828;
+      border:1px solid #f44336;
+    }
+    .feedback.neutral{
+      background:#e3f2fd;
+      color:#1565c0;
+      border:1px solid var(--primary);
+    }
+    .feedback .muted{
+      color:var(--muted);
+      font-weight:400;
+    }
+
+    .table-container{
+      overflow-x:auto;
+      border-radius:6px;
+      border:1px solid var(--border);
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:white;
+    }
+    th{
+      background:var(--bg);
+      padding:12px;
+      text-align:left;
+      font-weight:700;
+      font-size:13px;
+      color:var(--text);
+      border-bottom:2px solid var(--border);
+    }
+    td{
+      padding:12px;
+      border-bottom:1px solid var(--border);
+      font-size:14px;
+    }
+    tr:last-child td{border-bottom:none}
+    .category-header{
+      background:var(--bg);
+      font-weight:700;
+      color:var(--text);
+      padding:10px 12px;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] summary span:last-child {
+      content: "−";
+      transform: rotate(45deg);
+    }
+    
+    .option{
+      padding:16px;
+      border-radius:6px;
+      border:2px solid var(--border);
+      background:white;
+      cursor:pointer;
+      font-weight:600;
+      font-size:16px;
+      text-align:left;
+      transition:all .2s;
+    }
+    .option:hover:not(:disabled){
+      border-color:var(--primary);
+      background:var(--bg);
+    }
+    .option.selected{
+      border-color:var(--primary);
+      background:rgba(91,134,229,0.1);
+    }
+    .option.correct{
+      background:var(--success);
+      border-color:var(--success);
+      color:white;
+    }
+    .option.wrong{
+      background:var(--error);
+      border-color:var(--error);
+      color:white;
+    }
+    .option:disabled{
+      cursor:default;
+    }
+    
+    .quiz-option{
+      padding:32px;
+      border:2px solid var(--border);
+      border-radius:12px;
+      background:white;
+      cursor:pointer;
+      transition:all .3s;
+      text-align:center;
+    }
+    .quiz-option:hover{
+      border-color:var(--primary);
+      background:rgba(91,134,229,0.05);
+      transform:translateY(-4px);
+      box-shadow:0 8px 16px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Spanish Practice</h1>
+      <div class="subtitle">Body parts & clothing vocabulary</div>
+    </header>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="card" id="view"></div>
+
+    <!-- Stats Ribbon at Bottom -->
+    <div class="stats-ribbon">
+      <div class="stat-item">
+        <span class="stat-label">Cards</span>
+        <span class="stat-number" id="statCardsStudied">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Correct</span>
+        <span class="stat-number" id="statCorrect">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Accuracy</span>
+        <span class="stat-number" id="statAccuracy">0%</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Progress</span>
+        <span class="stat-number" id="statProgress">0%</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+
+  const state = {
+    mode: "flashcards",
+    total: 0,
+    correct: 0,
+    cardsStudied: 0,
+    phrasesCompleted: new Set(),
+    sessionStartTime: Date.now()
+  };
+
+  // NUMBERS PRACTICE STATE
+  const numbersState = {
+    currentNumber: null,
+    isAnswered: false,
+    selectedOption: null,
+    level: "easy", // easy, intermediate, difficult
+    options: [] // Store generated options
+  };
+
+  const getNumberRange = (level) => {
+    if (level === "easy") return { min: 1, max: 100 };
+    if (level === "intermediate") return { min: 100, max: 1000 };
+    if (level === "difficult") return { min: 1000, max: 10000000 };
+    return { min: 1, max: 100 };
+  };
+
+  const generateRandomNumber = () => {
+    const range = getNumberRange(numbersState.level);
+    return Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+  };
+
+  const generateMultipleChoiceOptions = (correctNumber) => {
+    const options = [correctNumber];
+    const range = getNumberRange(numbersState.level);
+    const attempts = new Set([correctNumber]);
+    
+    while (options.length < 4) {
+      let wrongNumber;
+      
+      if (numbersState.level === "easy") {
+        // For easy level, generate numbers within +/- 20
+        wrongNumber = correctNumber + Math.floor(Math.random() * 41) - 20;
+        if (wrongNumber < range.min) wrongNumber = range.min;
+        if (wrongNumber > range.max) wrongNumber = range.max;
+      } else if (numbersState.level === "intermediate") {
+        // For intermediate, within +/- 200
+        wrongNumber = correctNumber + Math.floor(Math.random() * 401) - 200;
+        if (wrongNumber < range.min) wrongNumber = range.min;
+        if (wrongNumber > range.max) wrongNumber = range.max;
+      } else {
+        // For difficult, more variation
+        const variation = Math.floor(correctNumber * 0.3);
+        wrongNumber = correctNumber + Math.floor(Math.random() * (variation * 2)) - variation;
+        if (wrongNumber < range.min) wrongNumber = range.min;
+        if (wrongNumber > range.max) wrongNumber = range.max;
+      }
+      
+      if (!attempts.has(wrongNumber) && wrongNumber !== correctNumber) {
+        options.push(wrongNumber);
+        attempts.add(wrongNumber);
+      }
+    }
+    
+    return shuffle(options);
+  };
+
+  const getSpanishNumber = (num) => {
+    if (num === 0) return "cero";
+    if (num === 1) return "uno";
+    
+    const ones = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"];
+    const teens = ["diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve"];
+    const tens = ["", "", "veinte", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"];
+    const hundreds = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"];
+    
+    let result = [];
+    
+    // Millions
+    if (num >= 1000000) {
+      const millions = Math.floor(num / 1000000);
+      if (millions === 1) {
+        result.push("un millón");
+      } else {
+        result.push(getSpanishNumber(millions) + " millones");
+      }
+      num %= 1000000;
+      if (num > 0) result.push(""); // space connector
+    }
+    
+    // Thousands
+    if (num >= 1000) {
+      const thousands = Math.floor(num / 1000);
+      if (thousands === 1) {
+        result.push("mil");
+      } else {
+        result.push(getSpanishNumber(thousands) + " mil");
+      }
+      num %= 1000;
+      if (num > 0) result.push(""); // space connector
+    }
+    
+    // Hundreds
+    if (num >= 100) {
+      const hundredsDigit = Math.floor(num / 100);
+      if (num === 100) {
+        result.push("cien");
+      } else {
+        result.push(hundreds[hundredsDigit]);
+      }
+      num %= 100;
+      if (num > 0) result.push(""); // space connector
+    }
+    
+    // Tens and ones
+    if (num >= 20) {
+      const tensDigit = Math.floor(num / 10);
+      const onesDigit = num % 10;
+      if (onesDigit === 0) {
+        result.push(tens[tensDigit]);
+      } else {
+        result.push(tens[tensDigit] + " y " + ones[onesDigit]);
+      }
+    } else if (num >= 10) {
+      result.push(teens[num - 10]);
+    } else if (num > 0) {
+      result.push(ones[num]);
+    }
+    
+    return result.join(" ").trim();
+  };
+
+  const startNumberPractice = () => {
+    numbersState.currentNumber = generateRandomNumber();
+    numbersState.options = generateMultipleChoiceOptions(numbersState.currentNumber);
+    numbersState.isAnswered = false;
+    numbersState.selectedOption = null;
+    renderNumberPractice();
+  };
+
+  const selectNumberOption = (number) => {
+    if (numbersState.isAnswered) return;
+    numbersState.selectedOption = number;
+    renderNumberPractice(false);
+  };
+
+  const checkNumberAnswer = () => {
+    if (numbersState.selectedOption === null || numbersState.isAnswered) {
+      if (numbersState.isAnswered) {
+        startNumberPractice();
+      }
+      return;
+    }
+    
+    state.total += 1;
+    const isCorrect = numbersState.selectedOption === numbersState.currentNumber;
+    
+    if (isCorrect) {
+      state.correct += 1;
+    }
+    
+    numbersState.isAnswered = true;
+    updateStats();
+    renderNumberPractice(false);
+  };
+
+  const setNumberLevel = (level) => {
+    numbersState.level = level;
+    startNumberPractice();
+  };
+
+  const formatNumberWithCommas = (num) => {
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  };
+
+  const renderNumberPractice = (full = true) => {
+    if (numbersState.currentNumber === null) {
+      startNumberPractice();
+      return;
+    }
+
+    const correctAnswer = getSpanishNumber(numbersState.currentNumber);
+    const options = numbersState.options; // Use stored options
+    
+    if (full) {
+      let html = `
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:16px">Práctica de Números</h3>
+        
+        <div style="margin-bottom:20px">
+          <label style="font-size:14px;color:var(--muted);margin-bottom:8px;display:block">Nivel de Dificultad:</label>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+            <button class="btn ${numbersState.level === 'easy' ? 'primary' : ''}" onclick="window.setNumberLevel('easy')" style="padding:16px;line-height:1.4">
+              <div style="font-size:18px;margin-bottom:4px">😊 Fácil</div>
+              <div style="font-size:12px;color:var(--muted)">1 - 100</div>
+            </button>
+            <button class="btn ${numbersState.level === 'intermediate' ? 'primary' : ''}" onclick="window.setNumberLevel('intermediate')" style="padding:16px;line-height:1.4">
+              <div style="font-size:18px;margin-bottom:4px">😐 Intermedio</div>
+              <div style="font-size:12px;color:var(--muted)">100 - 1,000</div>
+            </button>
+            <button class="btn ${numbersState.level === 'difficult' ? 'primary' : ''}" onclick="window.setNumberLevel('difficult')" style="padding:16px;line-height:1.4">
+              <div style="font-size:18px;margin-bottom:4px">🔥 Difícil</div>
+              <div style="font-size:12px;color:var(--muted)">1,000 - 10,000,000</div>
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:24px;padding:40px;background:#f8f9ff;border-radius:12px;border:2px solid var(--primary);text-align:center">
+          <div style="font-size:14px;color:var(--muted);margin-bottom:12px">Selecciona el número correcto:</div>
+          <div style="font-size:${correctAnswer.length > 40 ? '32px' : '48px'};font-weight:700;color:var(--primary);margin:20px 0;line-height:1.3">
+            ${correctAnswer}
+          </div>
+          <button class="btn" onclick="playAudio('${numbersState.currentNumber}')" style="margin-top:12px">🔊 Escuchar</button>
+        </div>
+
+        <div style="display:grid;gap:12px;margin-bottom:20px" id="numberOptions">
+      `;
+
+      options.forEach((option, index) => {
+        let btnClass = "option";
+        let disabled = "";
+        
+        if (numbersState.isAnswered) {
+          if (option === numbersState.currentNumber) {
+            btnClass = "option correct";
+          } else if (option === numbersState.selectedOption) {
+            btnClass = "option wrong";
+          }
+          disabled = "disabled";
+        } else if (option === numbersState.selectedOption) {
+          btnClass = "option selected";
+        }
+        
+        html += `
+          <button class="${btnClass}" onclick="window.selectNumberOption(${option})" ${disabled}>
+            ${formatNumberWithCommas(option)}
+          </button>
+        `;
+      });
+
+      html += `
+        </div>
+
+        <div id="numberFeedback" style="margin-bottom:20px;min-height:60px">
+      `;
+
+      if (numbersState.isAnswered) {
+        const isCorrect = numbersState.selectedOption === numbersState.currentNumber;
+        
+        if (isCorrect) {
+          html += `
+            <div class="feedback ok">
+              ✅ ¡Correcto! <strong>${formatNumberWithCommas(numbersState.currentNumber)}</strong> = ${correctAnswer}
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="feedback bad">
+              ❌ No del todo. La respuesta correcta es: <strong>${formatNumberWithCommas(numbersState.currentNumber)}</strong> = ${correctAnswer}
+            </div>
+          `;
+        }
+      }
+
+      html += `
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" id="numberCheckBtn" onclick="window.checkNumberAnswer()" ${numbersState.selectedOption === null || numbersState.isAnswered ? (numbersState.isAnswered ? '' : 'disabled') : ''}>
+            ${numbersState.isAnswered ? 'Siguiente ➡️' : 'Verificar ✅'}
+          </button>
+          <button class="btn" onclick="window.startNumberPractice()">Saltar ⏭️</button>
+        </div>
+      `;
+
+      $("#view").innerHTML = html;
+    } else {
+      // Partial update for options
+      let optionsHtml = "";
+      
+      options.forEach((option, index) => {
+        let btnClass = "option";
+        let disabled = "";
+        
+        if (numbersState.isAnswered) {
+          if (option === numbersState.currentNumber) {
+            btnClass = "option correct";
+          } else if (option === numbersState.selectedOption) {
+            btnClass = "option wrong";
+          }
+          disabled = "disabled";
+        } else if (option === numbersState.selectedOption) {
+          btnClass = "option selected";
+        }
+        
+        optionsHtml += `
+          <button class="${btnClass}" onclick="window.selectNumberOption(${option})" ${disabled}>
+            ${formatNumberWithCommas(option)}
+          </button>
+        `;
+      });
+      
+      if ($("#numberOptions")) {
+        $("#numberOptions").innerHTML = optionsHtml;
+      }
+      
+      if (numbersState.isAnswered) {
+        const isCorrect = numbersState.selectedOption === numbersState.currentNumber;
+        
+        let feedbackHtml = "";
+        if (isCorrect) {
+          feedbackHtml = `
+            <div class="feedback ok">
+              ✅ ¡Correcto! <strong>${formatNumberWithCommas(numbersState.currentNumber)}</strong> = ${correctAnswer}
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div class="feedback bad">
+              ❌ No del todo. La respuesta correcta es: <strong>${formatNumberWithCommas(numbersState.currentNumber)}</strong> = ${correctAnswer}
+            </div>
+          `;
+        }
+        
+        if ($("#numberFeedback")) {
+          $("#numberFeedback").innerHTML = feedbackHtml;
+        }
+        
+        const checkBtn = $("#numberCheckBtn");
+        if (checkBtn) {
+          checkBtn.textContent = "Siguiente ➡️";
+          checkBtn.disabled = false;
+        }
+      }
+    }
+  };
+
+  window.startNumberPractice = startNumberPractice;
+  window.checkNumberAnswer = checkNumberAnswer;
+  window.selectNumberOption = selectNumberOption;
+  window.setNumberLevel = setNumberLevel;
+  window.renderNumberPractice = renderNumberPractice;
+
+  // QUIZ STATE
+  const quizState = {
+    active: false,
+    questions: [],
+    currentIndex: 0,
+    score: 0,
+    selectedAnswer: null,
+    isAnswered: false,
+    currentOptions: [] // Store current question's options
+  };
+
+  const startQuiz = (numQuestions) => {
+    // Shuffle all phrases and take the specified number
+    const shuffled = shuffle([...allPhrases]);
+    quizState.questions = shuffled.slice(0, numQuestions);
+    quizState.currentIndex = 0;
+    quizState.score = 0;
+    quizState.active = true;
+    quizState.selectedAnswer = null;
+    quizState.isAnswered = false;
+    quizState.currentOptions = []; // Reset options
+    renderQuizQuestion();
+  };
+
+  const generateOptions = (correctAnswer) => {
+    const options = [correctAnswer];
+    const otherPhrases = allPhrases.filter(p => p.es !== correctAnswer.es);
+    
+    // Add 3 random wrong answers
+    while (options.length < 4) {
+      const random = otherPhrases[Math.floor(Math.random() * otherPhrases.length)];
+      if (!options.find(o => o.es === random.es)) {
+        options.push(random);
+      }
+    }
+    
+    return shuffle(options);
+  };
+
+  const selectAnswer = (index) => {
+    if (quizState.isAnswered) return;
+    quizState.selectedAnswer = index;
+    renderQuizQuestion(false);
+  };
+
+  const submitQuizAnswer = () => {
+    if (quizState.selectedAnswer === null || quizState.isAnswered) return;
+    
+    const currentQuestion = quizState.questions[quizState.currentIndex];
+    const selectedOption = quizState.currentOptions[quizState.selectedAnswer];
+    
+    quizState.isAnswered = true;
+    
+    if (selectedOption.es === currentQuestion.es) {
+      quizState.score++;
+      state.correct++;
+    }
+    
+    state.total++;
+    updateStats();
+    renderQuizQuestion(true);
+  };
+
+  const nextQuizQuestion = () => {
+    if (quizState.currentIndex < quizState.questions.length - 1) {
+      quizState.currentIndex++;
+      quizState.selectedAnswer = null;
+      quizState.isAnswered = false;
+      quizState.currentOptions = []; // Reset options for new question
+      renderQuizQuestion();
+    } else {
+      showQuizResults();
+    }
+  };
+
+  const renderQuizQuestion = (full = true) => {
+    const currentQuestion = quizState.questions[quizState.currentIndex];
+    
+    // Generate options only once per question
+    if (quizState.currentOptions.length === 0) {
+      quizState.currentOptions = generateOptions(currentQuestion);
+    }
+    const options = quizState.currentOptions;
+    
+    const progress = quizState.currentIndex + 1;
+    const total = quizState.questions.length;
+    
+    if (full) {
+      let html = `
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:16px">Quiz Mode</h3>
+        <div style="margin-bottom:20px;color:var(--muted);font-size:14px">
+          Question ${progress} of ${total} | Score: ${quizState.score}/${progress - (quizState.isAnswered ? 0 : 1)}
+        </div>
+        
+        <div style="margin-bottom:24px;padding:20px;background:#f8f9ff;border-radius:8px;border-left:3px solid var(--primary)">
+          <div style="font-size:14px;color:var(--muted);margin-bottom:8px">Translate to Spanish:</div>
+          <div style="font-size:24px;font-weight:600;color:var(--text)">${currentQuestion.en}</div>
+        </div>
+        
+        <div style="display:grid;gap:12px;margin-bottom:20px" id="quizOptions">
+      `;
+      
+      options.forEach((option, index) => {
+        let btnClass = "option";
+        let disabled = "";
+        
+        if (quizState.isAnswered) {
+          if (option.es === currentQuestion.es) {
+            btnClass = "option correct";
+          } else if (index === quizState.selectedAnswer) {
+            btnClass = "option wrong";
+          }
+          disabled = "disabled";
+        } else if (index === quizState.selectedAnswer) {
+          btnClass = "option selected";
+        }
+        
+        html += `
+          <button class="${btnClass}" onclick="selectAnswer(${index})" ${disabled}>
+            ${option.es}
+          </button>
+        `;
+      });
+      
+      html += `
+        </div>
+        
+        <div class="controls">
+      `;
+      
+      if (!quizState.isAnswered) {
+        html += `<button class="btn primary" onclick="submitQuizAnswer()" ${quizState.selectedAnswer === null ? 'disabled' : ''}>Submit Answer</button>`;
+      } else {
+        if (quizState.currentIndex < quizState.questions.length - 1) {
+          html += `<button class="btn primary" onclick="nextQuizQuestion()">Next Question →</button>`;
+        } else {
+          html += `<button class="btn primary" onclick="showQuizResults()">See Results</button>`;
+        }
+      }
+      
+      html += `
+          <button class="btn" onclick="exitQuiz()">Exit Quiz</button>
+        </div>
+      `;
+      
+      $("#view").innerHTML = html;
+    } else {
+      // Partial update - re-render the entire view to update both options AND controls
+      renderQuizQuestion(true);
+    }
+  };
+
+  const showQuizResults = () => {
+    const percentage = Math.round((quizState.score / quizState.questions.length) * 100);
+    
+    $("#view").innerHTML = `
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:16px">Quiz Results</h3>
+      
+      <div style="text-align:center;padding:40px 20px">
+        <div style="font-size:72px;font-weight:700;color:var(--primary);margin-bottom:16px">
+          ${percentage}%
+        </div>
+        <div style="font-size:24px;font-weight:600;margin-bottom:8px">
+          ${quizState.score} / ${quizState.questions.length}
+        </div>
+        <div style="font-size:14px;color:var(--muted)">
+          You got ${quizState.score} correct out of ${quizState.questions.length} questions
+        </div>
+      </div>
+      
+      <div class="controls" style="justify-content:center">
+        <button class="btn primary" onclick="renderQuizMenu()">Take Another Quiz</button>
+        <button class="btn" onclick="setMode('flashcards')">Back to Practice</button>
+      </div>
+    `;
+  };
+
+  const exitQuiz = () => {
+    quizState.active = false;
+    renderQuizMenu();
+  };
+
+  const renderQuizMenu = () => {
+    $("#view").innerHTML = `
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:16px">Quiz Mode</h3>
+      <p style="color:var(--muted);margin-bottom:24px">
+        Test your knowledge! You'll see an English phrase and need to select the correct Spanish translation.
+      </p>
+      
+      <div style="display:grid;gap:16px;max-width:500px;margin:0 auto">
+        <button class="quiz-option" onclick="startQuiz(25)">
+          <div style="font-size:32px;font-weight:700;color:var(--primary);margin-bottom:8px">25</div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:4px">Quick Quiz</div>
+          <div style="font-size:13px;color:var(--muted)">~10 minutes</div>
+        </button>
+        
+        <button class="quiz-option" onclick="startQuiz(50)">
+          <div style="font-size:32px;font-weight:700;color:var(--primary);margin-bottom:8px">50</div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:4px">Full Quiz</div>
+          <div style="font-size:13px;color:var(--muted)">~20 minutes</div>
+        </button>
+      </div>
+    `;
+  };
+
+  // Expose quiz functions to window object
+  window.startQuiz = startQuiz;
+  window.selectAnswer = selectAnswer;
+  window.submitQuizAnswer = submitQuizAnswer;
+  window.nextQuizQuestion = nextQuizQuestion;
+  window.showQuizResults = showQuizResults;
+  window.exitQuiz = exitQuiz;
+  window.renderQuizMenu = renderQuizMenu;
+
+  // DATA: Body Parts & Clothing
+  const bodyParts = [
+    { en: "She has long hair", es: "Ella tiene cabello largo", note: "Body - tener" },
+    { en: "He has blue eyes", es: "Él tiene ojos azules", note: "Body - tener" },
+    { en: "They have strong legs", es: "Ellos tienen piernas fuertes", note: "Body - tener" },
+    { en: "She has short hair", es: "Ella tiene cabello corto", note: "Body - tener" },
+    { en: "He has strong arms", es: "Él tiene brazos fuertes", note: "Body - tener" },
+    { en: "They have big hands", es: "Ellos tienen manos grandes", note: "Body - tener" },
+    { en: "She has a small nose", es: "Ella tiene una nariz pequeña", note: "Body - tener" },
+    { en: "He has a big mouth", es: "Él tiene una boca grande", note: "Body - tener" },
+    { en: "They have clean hands", es: "Ellos tienen manos limpias", note: "Body - tener" },
+    { en: "She has a clean face", es: "Ella tiene una cara limpia", note: "Body - tener" },
+    { en: "He has a long neck", es: "Él tiene un cuello largo", note: "Body - tener" },
+    { en: "They have short arms", es: "Ellos tienen brazos cortos", note: "Body - tener" },
+    { en: "She has a round face", es: "Ella tiene una cara redonda", note: "Body - tener" },
+    { en: "He has strong shoulders", es: "Él tiene hombros fuertes", note: "Body - tener" },
+    { en: "They have tired eyes", es: "Ellos tienen ojos cansados", note: "Body - tener" },
+    { en: "She has small ears", es: "Ella tiene orejas pequeñas", note: "Body - tener" },
+    { en: "He has big feet", es: "Él tiene pies grandes", note: "Body - tener" },
+    { en: "They have long fingers", es: "Ellos tienen dedos de las manos largos", note: "Body - tener" },
+    { en: "I have green eyes", es: "Yo tengo ojos verdes", note: "Body - tener" },
+    { en: "I have short hair", es: "Yo tengo cabello corto", note: "Body - tener" }
+  ];
+
+  const clothingThis = [
+    { en: "This is a red shirt", es: "Esta es una camisa roja", note: "Clothing - ser" },
+    { en: "This is a blue jacket", es: "Esta es una chaqueta azul", note: "Clothing - ser" },
+    { en: "This is a black coat", es: "Este es un abrigo negro", note: "Clothing - ser" },
+    { en: "This is a white T-shirt", es: "Esta es una camiseta blanca", note: "Clothing - ser" },
+    { en: "These are new shoes", es: "Estos son zapatos nuevos", note: "Clothing - ser" },
+    { en: "These are clean socks", es: "Estos son calcetines limpios", note: "Clothing - ser" },
+    { en: "This sweater is comfortable", es: "Este suéter es cómodo", note: "Clothing - ser" },
+    { en: "This coat is elegant", es: "Este abrigo es elegante", note: "Clothing - ser" },
+    { en: "This dress is short", es: "Este vestido es corto", note: "Clothing - ser" },
+    { en: "Those pants are expensive", es: "Esos pantalones son caros", note: "Clothing - ser" }
+  ];
+
+  const clothingWearing = [
+    { en: "She has a green dress", es: "Ella tiene un vestido verde", note: "Clothing - tener" },
+    { en: "He has a blue jacket", es: "Él tiene una chaqueta azul", note: "Clothing - tener" },
+    { en: "They have black shoes", es: "Ellos tienen zapatos negros", note: "Clothing - tener" },
+    { en: "She has a long skirt", es: "Ella tiene una falda larga", note: "Clothing - tener" },
+    { en: "He has a white shirt", es: "Él tiene una camisa blanca", note: "Clothing - tener" },
+    { en: "They have new jeans", es: "Ellos tienen jeans nuevos", note: "Clothing - tener" },
+    { en: "She has clean socks", es: "Ella tiene calcetines limpios", note: "Clothing - tener" },
+    { en: "He has a black belt", es: "Él tiene un cinturón negro", note: "Clothing - tener" },
+    { en: "I have a red coat", es: "Yo tengo un abrigo rojo", note: "Clothing - tener" },
+    { en: "I have new shoes", es: "Yo tengo zapatos nuevos", note: "Clothing - tener" }
+  ];
+
+  const allPhrases = [...bodyParts, ...clothingThis, ...clothingWearing];
+
+  // Vocabulary Database
+  const vocabulary = {
+    greetings: [
+      { es: "hola", en: "hello" },
+      { es: "buenos días", en: "good morning" },
+      { es: "buenas tardes", en: "good afternoon" },
+      { es: "buenas noches", en: "good evening/night" },
+      { es: "¿cómo estás?", en: "how are you? (informal)" },
+      { es: "¿cómo está?", en: "how are you? (formal)" },
+      { es: "¿qué tal?", en: "how's it going?" },
+      { es: "bien", en: "well/good" },
+      { es: "muy bien", en: "very well" },
+      { es: "mal", en: "bad" },
+      { es: "así así", en: "so-so" },
+      { es: "gracias", en: "thank you" },
+      { es: "muchas gracias", en: "thank you very much" },
+      { es: "de nada", en: "you're welcome" },
+      { es: "por favor", en: "please" },
+      { es: "perdón", en: "sorry/excuse me" },
+      { es: "disculpa", en: "excuse me (informal)" },
+      { es: "lo siento", en: "I'm sorry" },
+      { es: "adiós", en: "goodbye" },
+      { es: "hasta luego", en: "see you later" },
+      { es: "hasta mañana", en: "see you tomorrow" },
+      { es: "hasta pronto", en: "see you soon" },
+      { es: "nos vemos", en: "see you" },
+      { es: "chao", en: "bye" },
+      { es: "buena suerte", en: "good luck" },
+      { es: "bienvenido/a", en: "welcome" },
+      { es: "mucho gusto", en: "nice to meet you" },
+      { es: "encantado/a", en: "pleased to meet you" }
+    ],
+    faceParts: [
+      // Face/Head parts (Partes de la cara y cabeza)
+      { es: "la cabeza", en: "head" },
+      { es: "el cabello", en: "hair" },
+      { es: "la frente", en: "forehead" },
+      { es: "las cejas", en: "eyebrows" },
+      { es: "los ojos", en: "eyes" },
+      { es: "las pestañas", en: "eyelashes" },
+      { es: "los párpados", en: "eyelids" },
+      { es: "las mejillas", en: "cheeks" },
+      { es: "la nariz", en: "nose" },
+      { es: "la boca", en: "mouth" },
+      { es: "los labios", en: "lips" },
+      { es: "los dientes", en: "teeth" },
+      { es: "la lengua", en: "tongue" },
+      { es: "la barbilla", en: "chin" },
+      { es: "las orejas", en: "ears" },
+      { es: "la cara", en: "face" },
+      { es: "la mandíbula", en: "jaw" }
+    ],
+    bodyParts: [
+      // Body parts (Partes del cuerpo)
+      { es: "el cuello", en: "neck" },
+      { es: "la garganta", en: "throat" },
+      { es: "los hombros", en: "shoulders" },
+      { es: "el pecho", en: "chest" },
+      { es: "la espalda", en: "back" },
+      { es: "el estómago", en: "stomach" },
+      { es: "la cintura", en: "waist" },
+      { es: "las caderas", en: "hips" },
+      { es: "los brazos", en: "arms" },
+      { es: "el codo", en: "elbow" },
+      { es: "el antebrazo", en: "forearm" },
+      { es: "la muñeca", en: "wrist" },
+      { es: "las manos", en: "hands" },
+      { es: "la palma", en: "palm" },
+      { es: "los dedos de las manos", en: "fingers" },
+      { es: "las uñas", en: "nails" },
+      { es: "el pulgar", en: "thumb" },
+      { es: "las piernas", en: "legs" },
+      { es: "el muslo", en: "thigh" },
+      { es: "la rodilla", en: "knee" },
+      { es: "la pantorrilla", en: "calf" },
+      { es: "el tobillo", en: "ankle" },
+      { es: "los pies", en: "feet" },
+      { es: "el talón", en: "heel" },
+      { es: "los dedos de los pies", en: "toes" }
+    ],
+    clothingItems: [
+      { es: "la camisa", en: "shirt" },
+      { es: "la camiseta", en: "T-shirt" },
+      { es: "la chaqueta", en: "jacket" },
+      { es: "el abrigo", en: "coat" },
+      { es: "el vestido", en: "dress" },
+      { es: "la falda", en: "skirt" },
+      { es: "los pantalones", en: "pants" },
+      { es: "los jeans", en: "jeans" },
+      { es: "los zapatos", en: "shoes" },
+      { es: "los calcetines", en: "socks" },
+      { es: "el cinturón", en: "belt" }
+    ],
+    colors: [
+      { es: "rojo/a", en: "red" },
+      { es: "azul", en: "blue" },
+      { es: "amarillo/a", en: "yellow" },
+      { es: "verde", en: "green" },
+      { es: "negro/a", en: "black" },
+      { es: "blanco/a", en: "white" },
+      { es: "gris", en: "gray" },
+      { es: "marrón", en: "brown" },
+      { es: "naranja", en: "orange" },
+      { es: "rosa", en: "pink" },
+      { es: "morado/a", en: "purple" }
+    ],
+    numbers: [
+      { es: "cero", en: "zero" },
+      { es: "uno", en: "one" },
+      { es: "dos", en: "two" },
+      { es: "tres", en: "three" },
+      { es: "cuatro", en: "four" },
+      { es: "cinco", en: "five" },
+      { es: "seis", en: "six" },
+      { es: "siete", en: "seven" },
+      { es: "ocho", en: "eight" },
+      { es: "nueve", en: "nine" },
+      { es: "diez", en: "ten" },
+      { es: "once", en: "eleven" },
+      { es: "doce", en: "twelve" },
+      { es: "trece", en: "thirteen" },
+      { es: "catorce", en: "fourteen" },
+      { es: "quince", en: "fifteen" },
+      { es: "veinte", en: "twenty" },
+      { es: "treinta", en: "thirty" },
+      { es: "cuarenta", en: "forty" },
+      { es: "cincuenta", en: "fifty" }
+    ],
+    family: [
+      { es: "la familia", en: "family" },
+      { es: "el padre", en: "father" },
+      { es: "la madre", en: "mother" },
+      { es: "el hermano", en: "brother" },
+      { es: "la hermana", en: "sister" },
+      { es: "el hijo", en: "son" },
+      { es: "la hija", en: "daughter" },
+      { es: "el abuelo", en: "grandfather" },
+      { es: "la abuela", en: "grandmother" },
+      { es: "el tío", en: "uncle" },
+      { es: "la tía", en: "aunt" },
+      { es: "el primo", en: "cousin (male)" },
+      { es: "la prima", en: "cousin (female)" },
+      { es: "el esposo", en: "husband" },
+      { es: "la esposa", en: "wife" }
+    ],
+    commonWords: [
+      { es: "el agua", en: "water" },
+      { es: "la comida", en: "food" },
+      { es: "el pan", en: "bread" },
+      { es: "la leche", en: "milk" },
+      { es: "el café", en: "coffee" },
+      { es: "el té", en: "tea" },
+      { es: "el día", en: "day" },
+      { es: "la noche", en: "night" },
+      { es: "el año", en: "year" },
+      { es: "el mes", en: "month" },
+      { es: "la semana", en: "week" },
+      { es: "el tiempo", en: "time/weather" },
+      { es: "la casa", en: "house" },
+      { es: "la puerta", en: "door" },
+      { es: "la ventana", en: "window" },
+      { es: "el libro", en: "book" },
+      { es: "la mesa", en: "table" },
+      { es: "la silla", en: "chair" },
+      { es: "el trabajo", en: "work/job" },
+      { es: "la escuela", en: "school" }
+    ],
+    school: [
+      { es: "la escuela", en: "school" },
+      { es: "el profesor / la profesora", en: "teacher" },
+      { es: "el estudiante / la estudiante", en: "student" },
+      { es: "el aula", en: "classroom" },
+      { es: "el escritorio", en: "desk" },
+      { es: "la silla", en: "chair" },
+      { es: "el libro", en: "book" },
+      { es: "el cuaderno", en: "notebook" },
+      { es: "el bolígrafo", en: "pen" },
+      { es: "el lápiz", en: "pencil" },
+      { es: "la goma de borrar", en: "eraser" },
+      { es: "la mochila", en: "backpack" }
+    ],
+    food: [
+      { es: "el agua", en: "water" },
+      { es: "la leche", en: "milk" },
+      { es: "el pan", en: "bread" },
+      { es: "el arroz", en: "rice" },
+      { es: "la manzana", en: "apple" },
+      { es: "el plátano", en: "banana" },
+      { es: "el huevo", en: "egg" },
+      { es: "el pollo", en: "chicken" },
+      { es: "el pescado", en: "fish" },
+      { es: "la carne", en: "meat" },
+      { es: "las verduras", en: "vegetables" },
+      { es: "el jugo", en: "juice" },
+      { es: "el helado", en: "ice cream" },
+      { es: "el pastel", en: "cake" }
+    ],
+    weather: [
+      { es: "el sol", en: "sun" },
+      { es: "la lluvia", en: "rain" },
+      { es: "la nieve", en: "snow" },
+      { es: "el viento", en: "wind" },
+      { es: "la nube", en: "cloud" },
+      { es: "caliente", en: "hot" },
+      { es: "frío", en: "cold" },
+      { es: "soleado", en: "sunny" },
+      { es: "lluvioso", en: "rainy" },
+      { es: "nublado", en: "cloudy" }
+    ],
+    house: [
+      { es: "la casa", en: "house" },
+      { es: "el cuarto / la habitación", en: "room/bedroom" },
+      { es: "el baño", en: "bathroom" },
+      { es: "la cocina", en: "kitchen" },
+      { es: "la sala", en: "living room" },
+      { es: "el comedor", en: "dining room" },
+      { es: "el patio", en: "patio/backyard" },
+      { es: "la puerta", en: "door" },
+      { es: "la ventana", en: "window" },
+      { es: "la cama", en: "bed" },
+      { es: "la mesa", en: "table" },
+      { es: "el refrigerador", en: "refrigerator" },
+      { es: "la ducha", en: "shower" },
+      { es: "el piso", en: "floor" },
+      { es: "las escaleras", en: "stairs" }
+    ],
+    animals: [
+      { es: "el perro", en: "dog" },
+      { es: "el gato", en: "cat" },
+      { es: "el pájaro", en: "bird" },
+      { es: "el pez", en: "fish" },
+      { es: "el caballo", en: "horse" },
+      { es: "la vaca", en: "cow" },
+      { es: "el cerdo", en: "pig" },
+      { es: "la oveja", en: "sheep" },
+      { es: "el conejo", en: "rabbit" },
+      { es: "el ratón", en: "mouse" },
+      { es: "el león", en: "lion" },
+      { es: "el tigre", en: "tiger" },
+      { es: "el elefante", en: "elephant" },
+      { es: "la jirafa", en: "giraffe" },
+      { es: "el mono", en: "monkey" },
+      { es: "el oso", en: "bear" },
+      { es: "el lobo", en: "wolf" },
+      { es: "la serpiente", en: "snake" },
+      { es: "la rana", en: "frog" },
+      { es: "la tortuga", en: "turtle" }
+    ],
+    adjectives: [
+      { es: "largo/a", en: "long" },
+      { es: "corto/a", en: "short" },
+      { es: "grande", en: "big" },
+      { es: "pequeño/a", en: "small" },
+      { es: "nuevo/a", en: "new" },
+      { es: "viejo/a", en: "old" },
+      { es: "joven", en: "young" },
+      { es: "bueno/a", en: "good" },
+      { es: "malo/a", en: "bad" },
+      { es: "limpio/a", en: "clean" },
+      { es: "sucio/a", en: "dirty" },
+      { es: "fuerte", en: "strong" },
+      { es: "fácil", en: "easy" },
+      { es: "difícil", en: "difficult" },
+      { es: "bonito/a", en: "pretty/beautiful" },
+      { es: "feo/a", en: "ugly" },
+      { es: "feliz", en: "happy" },
+      { es: "triste", en: "sad" },
+      { es: "cansado/a", en: "tired" },
+      { es: "contento/a", en: "content/happy" }
+    ]
+  };
+
+  // EXTRA FLASHCARD CONTENT (from Vocabulary Database sections)
+  const conjugationsCards = [
+    { es: "Yo — tener: tengo", en: "I — to have: tengo", note: "Verb Conjugations" },
+    { es: "Tú — tener: tienes", en: "You (informal) — to have: tienes", note: "Verb Conjugations" },
+    { es: "Él/Ella — tener: tiene", en: "He/She — to have: tiene", note: "Verb Conjugations" },
+    { es: "Nosotros/as — tener: tenemos", en: "We — to have: tenemos", note: "Verb Conjugations" },
+    { es: "Vosotros/as — tener: tenéis", en: "You all (informal) — to have: tenéis", note: "Verb Conjugations" },
+    { es: "Ellos/Ellas — tener: tienen", en: "They — to have: tienen", note: "Verb Conjugations" },
+    { es: "Usted — tener: tiene", en: "You (formal) — to have: tiene", note: "Verb Conjugations" },
+    { es: "Ustedes — tener: tienen", en: "You all (formal) — to have: tienen", note: "Verb Conjugations" },
+
+    { es: "Yo — ser: soy", en: "I — to be (ser): soy", note: "Verb Conjugations" },
+    { es: "Tú — ser: eres", en: "You (informal) — to be (ser): eres", note: "Verb Conjugations" },
+    { es: "Él/Ella — ser: es", en: "He/She — to be (ser): es", note: "Verb Conjugations" },
+    { es: "Nosotros/as — ser: somos", en: "We — to be (ser): somos", note: "Verb Conjugations" },
+    { es: "Vosotros/as — ser: sois", en: "You all (informal) — to be (ser): sois", note: "Verb Conjugations" },
+    { es: "Ellos/Ellas — ser: son", en: "They — to be (ser): son", note: "Verb Conjugations" },
+    { es: "Usted — ser: es", en: "You (formal) — to be (ser): es", note: "Verb Conjugations" },
+    { es: "Ustedes — ser: son", en: "You all (formal) — to be (ser): son", note: "Verb Conjugations" },
+
+    { es: "Yo — estar: estoy", en: "I — to be (estar): estoy", note: "Verb Conjugations" },
+    { es: "Tú — estar: estás", en: "You (informal) — to be (estar): estás", note: "Verb Conjugations" },
+    { es: "Él/Ella — estar: está", en: "He/She — to be (estar): está", note: "Verb Conjugations" },
+    { es: "Nosotros/as — estar: estamos", en: "We — to be (estar): estamos", note: "Verb Conjugations" },
+    { es: "Vosotros/as — estar: estáis", en: "You all (informal) — to be (estar): estáis", note: "Verb Conjugations" },
+    { es: "Ellos/Ellas — estar: están", en: "They — to be (estar): están", note: "Verb Conjugations" },
+    { es: "Usted — estar: está", en: "You (formal) — to be (estar): está", note: "Verb Conjugations" },
+    { es: "Ustedes — estar: están", en: "You all (formal) — to be (estar): están", note: "Verb Conjugations" }
+  ];
+
+  const completePhrasesCards = allPhrases.map(p => ({
+    es: p.es,
+    en: p.en,
+    note: "Complete Phrases"
+  }));
+
+  // STATS
+  const updateStats = () => {
+    $("#statCardsStudied").textContent = state.cardsStudied;
+    $("#statCorrect").textContent = state.correct;
+    
+    const accuracy = state.total > 0 
+      ? Math.round((state.correct / state.total) * 100) 
+      : 0;
+    $("#statAccuracy").textContent = accuracy + "%";
+    
+    // Calculate progress: how many unique phrases have been completed successfully
+    const totalPhrases = allPhrases.length;
+    const progress = Math.round((state.phrasesCompleted.size / totalPhrases) * 100);
+    $("#statProgress").textContent = progress + "%";
+  };
+
+  // TABS
+  const modes = [
+    { id: "flashcards", label: "📇 Flashcards", icon: "📇" },
+    { id: "form", label: "🔧 Form Phrases", icon: "🔧" },
+    { id: "numbers", label: "🔢 Numbers", icon: "🔢" },
+    { id: "quiz", label: "📝 Quiz", icon: "📝" },
+    { id: "vocabulary", label: "📚 Vocabulary", icon: "📚" }
+  ];
+
+  // SAFELY disable Numbers mode without removing core logic
+  for (let i = modes.length - 1; i >= 0; i--) {
+    if (modes[i].id === "numbers") modes.splice(i, 1);
+  }
+
+
+  const renderTabs = () => {
+    $("#tabs").innerHTML = modes.map(m => 
+      `<div class="tab ${m.id === state.mode ? "active" : ""}" onclick="setMode('${m.id}')">${m.label}</div>`
+    ).join("");
+  };
+
+  window.setMode = (mode) => {
+    if (mode === 'numbers') return;
+    state.mode = mode;
+    renderTabs();
+    
+    if (mode === "flashcards") {
+      flashcardState.items = getAllVocabItems();
+      flashcardState.idx = 0;
+      flashcardState.flipped = false;
+      flashcardState.category = "All";
+      renderFlashcard();
+    } else if (mode === "form") {
+      scrambleState.target = null;
+      renderScramble();
+    } else if (mode === "numbers") {
+      numbersState.currentNumber = null;
+      startNumberPractice();
+    } else if (mode === "quiz") {
+      renderQuizMenu();
+    } else if (mode === "vocabulary") {
+      renderVocabulary();
+    }
+  };
+
+  // FLASHCARDS
+  const getAllVocabItems = () => {
+    const items = [];
+    
+    vocabulary.greetings.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Greetings" });
+    });
+    
+    vocabulary.faceParts.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Face & Head" });
+    });
+    
+    vocabulary.bodyParts.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Body Parts" });
+    });
+    
+    vocabulary.clothingItems.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Clothing" });
+    });
+    
+    vocabulary.colors.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Colors" });
+    });
+    
+    vocabulary.numbers.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Numbers" });
+    });
+    
+    vocabulary.family.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Family" });
+    });
+    
+    vocabulary.school.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "School" });
+    });
+    
+    vocabulary.food.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Food & Drink" });
+    });
+    
+    vocabulary.weather.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Weather" });
+    });
+    
+    vocabulary.house.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "House" });
+    });
+    
+    vocabulary.animals.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Animals" });
+    });
+    
+    vocabulary.commonWords.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Common Words" });
+    });
+    
+    vocabulary.adjectives.forEach(item => {
+      items.push({ en: item.en, es: item.es, note: "Adjectives" });
+    });
+    
+        // Include sections shown in Vocabulary Database
+    completePhrasesCards.forEach(item => items.push(item));
+    conjugationsCards.forEach(item => items.push(item));
+
+    return items;
+  };
+
+  const flashcardState = {
+    items: getAllVocabItems(),
+    idx: 0,
+    flipped: false,
+    category: "All"
+  };
+
+  const shuffle = (arr) => {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+
+  window.playAudio = (text) => {
+    // Cancel any ongoing speech
+    window.speechSynthesis.cancel();
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'es-MX'; // Latin American Spanish (neutral accent)
+    utterance.rate = 0.8; // Slightly slower for learning
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    
+    window.speechSynthesis.speak(utterance);
+  };
+
+  window.flipCard = () => {
+    flashcardState.flipped = !flashcardState.flipped;
+    renderFlashcard(false);
+  };
+
+  window.nextCard = () => {
+    flashcardState.idx = (flashcardState.idx + 1) % flashcardState.items.length;
+    flashcardState.flipped = false;
+    state.cardsStudied += 1;
+    updateStats();
+    renderFlashcard();
+  };
+
+  window.prevCard = () => {
+    flashcardState.idx = (flashcardState.idx - 1 + flashcardState.items.length) % flashcardState.items.length;
+    flashcardState.flipped = false;
+    renderFlashcard();
+  };
+
+  window.shuffleCards = () => {
+    flashcardState.items = shuffle(flashcardState.items);
+    flashcardState.idx = 0;
+    flashcardState.flipped = false;
+    renderFlashcard();
+  };
+
+  window.changeFlashcardCategory = (cat) => {
+    flashcardState.category = cat;
+    
+    if (cat === "All") {
+      flashcardState.items = getAllVocabItems();
+    } else if (cat === "Greetings") {
+      flashcardState.items = vocabulary.greetings.map(item => ({ ...item, note: "Greetings" }));
+    } else if (cat === "Face & Head") {
+      flashcardState.items = vocabulary.faceParts.map(item => ({ ...item, note: "Face & Head" }));
+    } else if (cat === "Body Parts") {
+      flashcardState.items = vocabulary.bodyParts.map(item => ({ ...item, note: "Body Parts" }));
+    } else if (cat === "Clothing") {
+      flashcardState.items = vocabulary.clothingItems.map(item => ({ ...item, note: "Clothing" }));
+    } else if (cat === "Colors") {
+      flashcardState.items = vocabulary.colors.map(item => ({ ...item, note: "Colors" }));
+    } else if (cat === "Numbers") {
+      flashcardState.items = vocabulary.numbers.map(item => ({ ...item, note: "Numbers" }));
+    } else if (cat === "Family") {
+      flashcardState.items = vocabulary.family.map(item => ({ ...item, note: "Family" }));
+    } else if (cat === "School") {
+      flashcardState.items = vocabulary.school.map(item => ({ ...item, note: "School" }));
+    } else if (cat === "Food & Drink") {
+      flashcardState.items = vocabulary.food.map(item => ({ ...item, note: "Food & Drink" }));
+    } else if (cat === "Weather") {
+      flashcardState.items = vocabulary.weather.map(item => ({ ...item, note: "Weather" }));
+    } else if (cat === "House") {
+      flashcardState.items = vocabulary.house.map(item => ({ ...item, note: "House" }));
+    } else if (cat === "Animals") {
+      flashcardState.items = vocabulary.animals.map(item => ({ ...item, note: "Animals" }));
+    } else if (cat === "Common Words") {
+      flashcardState.items = vocabulary.commonWords.map(item => ({ ...item, note: "Common Words" }));
+    } else if (cat === "Adjectives") {
+      flashcardState.items = vocabulary.adjectives.map(item => ({ ...item, note: "Adjectives" }));
+    }
+
+    else if (cat === "Complete Phrases") {
+      flashcardState.items = completePhrasesCards;
+    } else if (cat === "Verb Conjugations") {
+      flashcardState.items = conjugationsCards;
+    }
+    
+    flashcardState.idx = 0;
+    flashcardState.flipped = false;
+    renderFlashcard();
+  };
+
+  const renderFlashcard = (full = true) => {
+    const item = flashcardState.items[flashcardState.idx];
+    
+    if (full) {
+      $("#view").innerHTML = `
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:16px">Vocabulary Flashcards</h3>
+        
+        <div style="margin-bottom:16px">
+          <select onchange="changeFlashcardCategory(this.value)" style="max-width:300px">
+            <option value="All" ${flashcardState.category === "All" ? "selected" : ""}>All Categories</option>
+            <option value="Greetings" ${flashcardState.category === "Greetings" ? "selected" : ""}>👋 Greetings</option>
+            <option value="Family" ${flashcardState.category === "Family" ? "selected" : ""}>👨‍👩‍👧‍👦 Family</option>
+            <option value="Face & Head" ${flashcardState.category === "Face & Head" ? "selected" : ""}>👤 Face & Head</option>
+            <option value="Body Parts" ${flashcardState.category === "Body Parts" ? "selected" : ""}>🧠 Body Parts</option>
+            <option value="Clothing" ${flashcardState.category === "Clothing" ? "selected" : ""}>👕 Clothing</option>
+            <option value="Colors" ${flashcardState.category === "Colors" ? "selected" : ""}>🎨 Colors</option>
+            <option value="Numbers" ${flashcardState.category === "Numbers" ? "selected" : ""}>🔢 Numbers</option>
+            <option value="School" ${flashcardState.category === "School" ? "selected" : ""}>🏫 School</option>
+            <option value="Food & Drink" ${flashcardState.category === "Food & Drink" ? "selected" : ""}>🍽️ Food & Drink</option>
+            <option value="Weather" ${flashcardState.category === "Weather" ? "selected" : ""}>🌤️ Weather</option>
+            <option value="House" ${flashcardState.category === "House" ? "selected" : ""}>🏡 House</option>
+            <option value="Animals" ${flashcardState.category === "Animals" ? "selected" : ""}>🐾 Animals</option>
+            <option value="Common Words" ${flashcardState.category === "Common Words" ? "selected" : ""}>📝 Common Words</option>
+            <option value="Adjectives" ${flashcardState.category === "Adjectives" ? "selected" : ""}>✨ Adjectives</option>
+            <option value="Complete Phrases" ${flashcardState.category === "Complete Phrases" ? "selected" : ""}>📝 Complete Phrases</option>
+            <option value="Verb Conjugations" ${flashcardState.category === "Verb Conjugations" ? "selected" : ""}>📖 Verb Conjugations</option>
+          </select>
+        </div>
+
+        <div class="card-counter">${flashcardState.idx + 1} / ${flashcardState.items.length}</div>
+        <div class="flashcard-wrapper">
+          <div class="flashcard ${flashcardState.flipped ? "flipped" : ""}" id="flashcard" onclick="flipCard()">
+            <div class="flashcard-face flashcard-front">
+              <button class="audio-btn" onclick="event.stopPropagation(); playAudio('${item.es.replace(/'/g, "\\'")}');" style="position:absolute;top:16px;right:16px;padding:8px 12px;border-radius:6px;border:1px solid var(--border);background:white;cursor:pointer;font-size:18px;transition:all .2s;" onmouseover="this.style.borderColor='var(--text)'" onmouseout="this.style.borderColor='var(--border)'">🔊</button>
+              <div class="flashcard-text">${item.es}</div>
+              <div class="tag">${item.note}</div>
+              <div class="flashcard-hint">Click to flip</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="flashcard-text">${item.en}</div>
+              <div class="flashcard-sub">${item.es}</div>
+              <div class="tag">${item.note}</div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn" onclick="prevCard()">← Previous</button>
+          <button class="btn" onclick="playAudio('${item.es.replace(/'/g, "\\'")}')">🔊 Play Audio</button>
+          <button class="btn" onclick="shuffleCards()">🔀 Shuffle</button>
+          <button class="btn primary" onclick="nextCard()">Next →</button>
+        </div>
+      `;
+    } else {
+      const fc = $("#flashcard");
+      if (flashcardState.flipped) fc.classList.add("flipped");
+      else fc.classList.remove("flipped");
+    }
+  };
+
+  // FORM PHRASES (Scramble)
+  const normalize = (s) => (s || "")
+    .toLowerCase()
+    .replace(/[¡!¿\?.,]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const scrambleState = {
+    target: null,
+    clue: "",
+    words: [],
+    chosen: [],
+    isLocked: false
+  };
+
+  const newScramble = () => {
+    const picked = allPhrases[Math.floor(Math.random() * allPhrases.length)];
+    scrambleState.target = picked.es;
+    scrambleState.clue = picked.en + (picked.note ? ` (${picked.note})` : "");
+    scrambleState.words = shuffle(picked.es.split(" "));
+    scrambleState.chosen = [];
+    scrambleState.isLocked = false;
+    renderScramble();
+  };
+
+  const pickWord = (i) => {
+    if (scrambleState.chosen.includes(i) || scrambleState.isLocked) return;
+    scrambleState.chosen.push(i);
+    renderScramble(false);
+  };
+
+  const unpickWord = (slotIndex) => {
+    if (scrambleState.isLocked) return;
+    scrambleState.chosen.splice(slotIndex, 1);
+    renderScramble(false);
+  };
+
+  const builtPhrase = () => scrambleState.chosen.map(i => scrambleState.words[i]).join(" ");
+
+  const checkScramble = () => {
+    if (scrambleState.isLocked) {
+      // If already correct, move to next question
+      newScramble();
+      return;
+    }
+
+    const guess = builtPhrase();
+    state.total += 1;
+    const ok = normalize(guess) === normalize(scrambleState.target);
+
+    if (ok) {
+      state.correct += 1;
+      // Add this phrase to completed phrases set
+      state.phrasesCompleted.add(scrambleState.target);
+      scrambleState.isLocked = true;
+      $("#scrambleFeedback").innerHTML = `<div class="feedback ok">✅ Correct! <span class="muted">${scrambleState.target}</span></div>`;
+      $("#checkBtn").textContent = "Next ➡️";
+      $("#checkBtn").classList.remove("primary");
+      $("#checkBtn").classList.add("primary");
+    } else {
+      $("#scrambleFeedback").innerHTML = `<div class="feedback bad">❌ Not quite. <span class="muted">Try again or reveal.</span></div>`;
+    }
+    updateStats();
+  };
+
+  const revealScramble = () => {
+    scrambleState.isLocked = true;
+    $("#scrambleFeedback").innerHTML = `<div class="feedback neutral">👀 Answer: <strong>${scrambleState.target}</strong></div>`;
+    $("#checkBtn").textContent = "Next ➡️";
+    $("#checkBtn").classList.remove("primary");
+  };
+
+  const renderScramble = (full = true) => {
+    if (!scrambleState.target) newScramble();
+
+    const chosenWords = scrambleState.chosen.map((idx, slot) =>
+      `<span class="chip ${scrambleState.isLocked ? 'disabled' : ''}" onclick="${scrambleState.isLocked ? '' : `unpickWord(${slot})`}">${scrambleState.words[idx]}</span>`
+    ).join("");
+
+    const availableWords = scrambleState.words.map((w, i) => {
+      const used = scrambleState.chosen.includes(i);
+      return `<span class="chip ${used || scrambleState.isLocked ? "disabled" : ""}" onclick="${used || scrambleState.isLocked ? "" : `pickWord(${i})`}">${w}</span>`;
+    }).join("");
+
+    if (full) {
+      const checkBtnText = scrambleState.isLocked ? "Next ➡️" : "Check ✅";
+      const checkBtnClass = scrambleState.isLocked ? "btn" : "btn primary";
+      
+      $("#view").innerHTML = `
+        <h3 style="font-size:18px;font-weight:800;margin:14px 0 6px">Form the Phrase</h3>
+        <div class="hint">Read the English phrase, then click the Spanish words to put them in the correct order.</div>
+
+        <div style="margin-top:12px">
+          <div style="font-weight:700">English clue:</div>
+          <div style="margin-top:6px;font-size:16px">${scrambleState.clue}</div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div style="font-weight:700">Your phrase:</div>
+          <div class="dropzone chips" id="chosenZone">
+            ${chosenWords || `<span class="hint">Click words below to build the phrase…</span>`}
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div style="font-weight:700">Available words:</div>
+          <div class="chips" id="wordsZone">${availableWords}</div>
+        </div>
+
+        <div class="actions" style="margin-top:16px">
+          <button class="${checkBtnClass}" id="checkBtn" onclick="checkScramble()">${checkBtnText}</button>
+          <button class="btn" onclick="revealScramble()" ${scrambleState.isLocked ? 'disabled' : ''}>Reveal 👀</button>
+          <button class="btn" onclick="newScramble()">Skip ⏭️</button>
+        </div>
+
+        <div id="scrambleFeedback" style="margin-top:14px"></div>
+      `;
+    } else {
+      $("#chosenZone").innerHTML = chosenWords || `<span class="hint">Click words below to build the phrase…</span>`;
+      $("#wordsZone").innerHTML = availableWords;
+    }
+  };
+
+  window.newScramble = newScramble;
+  window.pickWord = pickWord;
+  window.unpickWord = unpickWord;
+  window.checkScramble = checkScramble;
+  window.revealScramble = revealScramble;
+
+  // VOCABULARY DATABASE
+  const renderVocabulary = () => {
+    let html = `
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:16px">A1 Vocabulary Database</h3>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>👋 Greetings & Farewells (Saludos y Despedidas)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.greetings.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>👤 Face & Head (Cara y Cabeza)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.faceParts.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>🧠 Body Parts (Partes del Cuerpo)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.bodyParts.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>👕 Clothing Items (Ropa)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.clothingItems.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>🎨 Colors (Colores)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.colors.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>🔢 Numbers (Números)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.numbers.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>👨‍👩‍👧‍👦 Family (Familia)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.family.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>🏫 School (Escuela)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.school.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>🍽️ Food & Drink (Comida y Bebidas)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.food.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>🌤️ Weather (Clima)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.weather.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>🏡 House (Casa)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.house.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>🐾 Animals (Animales)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.animals.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>📝 Common Words (Palabras Comunes)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.commonWords.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>✨ Adjectives (Adjetivos)</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Spanish</th><th>English</th></tr></thead>
+                <tbody>
+    `;
+
+    vocabulary.adjectives.forEach(item => {
+      html += `<tr><td><strong>${item.es}</strong></td><td>${item.en}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>📝 Complete Phrases</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>English</th><th>Spanish</th><th>Category</th></tr></thead>
+                <tbody>
+    `;
+
+    allPhrases.forEach(item => {
+      html += `<tr><td>${item.en}</td><td><strong>${item.es}</strong></td><td>${item.note}</td></tr>`;
+    });
+
+    html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <details style="border:1px solid var(--border);border-radius:8px;padding:16px;background:white;cursor:pointer">
+          <summary style="font-size:15px;font-weight:700;color:var(--text);cursor:pointer;user-select:none;list-style:none;display:flex;align-items:center;justify-content:space-between">
+            <span>📖 Verb Conjugations</span>
+            <span style="font-size:20px;color:var(--primary)">+</span>
+          </summary>
+          <div style="margin-top:16px">
+            <div class="table-container">
+              <table>
+                <thead><tr><th>Subject</th><th>Tener (to have)</th><th>Ser (to be)</th><th>Estar (to be)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Yo</strong> (I)</td><td>tengo</td><td>soy</td><td>estoy</td></tr>
+                  <tr><td><strong>Tú</strong> (You - informal)</td><td>tienes</td><td>eres</td><td>estás</td></tr>
+                  <tr><td><strong>Él/Ella</strong> (He/She)</td><td>tiene</td><td>es</td><td>está</td></tr>
+                  <tr><td><strong>Nosotros/Nosotras</strong> (We)</td><td>tenemos</td><td>somos</td><td>estamos</td></tr>
+                  <tr><td><strong>Vosotros/Vosotras</strong> (You all - informal)</td><td>tenéis</td><td>sois</td><td>estáis</td></tr>
+                  <tr><td><strong>Ellos/Ellas</strong> (They)</td><td>tienen</td><td>son</td><td>están</td></tr>
+                  <tr><td><strong>Usted</strong> (You - formal)</td><td>tiene</td><td>es</td><td>está</td></tr>
+                  <tr><td><strong>Ustedes</strong> (You all - formal)</td><td>tienen</td><td>son</td><td>están</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:12px;padding:12px;background:#f8f9ff;border-left:3px solid var(--primary);border-radius:4px">
+              <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.6">
+                <strong style="color:var(--text)">Note:</strong> Both <strong>ser</strong> and <strong>estar</strong> mean "to be" in English, but they're used differently. 
+                <strong>Ser</strong> is for permanent characteristics (identity, origin, time). 
+                <strong>Estar</strong> is for temporary states, locations, and conditions.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    `;
+
+    $("#view").innerHTML = html;
+  };
+
+  // INIT
+  renderTabs();
+  setMode("flashcards");
+  updateStats();
+</script>
+</body>
+</html>
